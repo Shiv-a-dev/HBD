@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="description" content="A premium animated birthday surprise experience." />
+  <title>HBD 🎈</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="butterfly.css" />
+</head>
+
+<body>
+  <div id="loader" class="loader" aria-hidden="true">
+    <div class="loader-ring"></div>
+    <p class="loader-text">Preparing Your Surprise...</p>
+  </div>
+
+  <div id="background" aria-hidden="true">
+    <div class="gradient-layer"></div>
+    <div class="cloud-layer"></div>
+    <div class="star-layer"></div>
+    <div class="ray-layer"></div>
+    <div class="dust-layer"></div>
+    <canvas id="ambientCanvas"></canvas>
+  </div>
+
+  <div class="flower">
+    <div class="flower-wrapper">
+      <div class="flower-line"></div>
+      <div class="flower-center">
+        <div class="flower-petal flower-1"></div>
+        <div class="flower-petal flower-2"></div>
+        <div class="flower-petal flower-3"></div>
+        <div class="flower-petal flower-4"></div>
+        <div class="flower-petal flower-5"></div>
+        <div class="flower-petal flower-6"></div>
+        <div class="flower-petal flower-7"></div>
+        <div class="flower-petal flower-8 flower-fall-down"></div>
+      </div>
+    </div>
+  </div>
+  <div class="grass">
+    <img src="assets/images/grass.png" alt="Grass" />
+  </div>
+  <div class="flower">
+    <div class="container container-1">
+      <div class="stick"></div>
+      <div class="leaf-wrap">
+        <div class="leaf leaf-1"></div>
+        <div class="leaf leaf-2"></div>
+        <div class="leaf leaf-3"></div>
+        <div class="leaf leaf-4"></div>
+        <div class="leaf leaf-5"></div>
+        <div class="leaf leaf-6"></div>
+        <div class="leaf leaf-7"></div>
+        <div class="leaf leaf-8 fall-down-yellow"></div>
+      </div>
+    </div>
+    <div class="container container-2">
+      <div class="stick"></div>
+      <div class="leaf-wrap">
+        <div class="leaf leaf-1"></div>
+        <div class="leaf leaf-2"></div>
+        <div class="leaf leaf-3"></div>
+        <div class="leaf leaf-4"></div>
+        <div class="leaf leaf-5"></div>
+        <div class="leaf leaf-6"></div>
+        <div class="leaf leaf-7"></div>
+        <div class="leaf leaf-8 fall-down-pink"></div>
+      </div>
+    </div>
+    <div class="container container-3">
+      <div class="stick"></div>
+      <div class="leaf-wrap">
+        <div class="leaf leaf-1"></div>
+        <div class="leaf leaf-2"></div>
+        <div class="leaf leaf-3"></div>
+        <div class="leaf leaf-4"></div>
+        <div class="leaf leaf-5"></div>
+        <div class="leaf leaf-6"></div>
+        <div class="leaf leaf-7"></div>
+        <div class="leaf leaf-8 fall-down-purple"></div>
+      </div>
+    </div>
+    <div class="flower-vase"></div>
+  </div>
+
+  <!-- Extra Ground Flowers -->
+  <div class="flower extra-flower extra-1">
+    <div class="flower-wrapper" style="transform: scale(0.7); transform-origin: bottom center;">
+      <div class="flower-line"></div>
+      <div class="flower-center">
+        <div class="flower-petal flower-1"></div>
+        <div class="flower-petal flower-2"></div>
+        <div class="flower-petal flower-3"></div>
+        <div class="flower-petal flower-4"></div>
+        <div class="flower-petal flower-5"></div>
+        <div class="flower-petal flower-6"></div>
+        <div class="flower-petal flower-7"></div>
+        <div class="flower-petal flower-8"></div>
+      </div>
+    </div>
+  </div>
+  <div class="flower extra-flower extra-2">
+    <div class="flower-wrapper" style="transform: scale(0.85); transform-origin: bottom center;">
+      <div class="flower-line"></div>
+      <div class="flower-center">
+        <div class="flower-petal flower-1"></div>
+        <div class="flower-petal flower-2"></div>
+        <div class="flower-petal flower-3"></div>
+        <div class="flower-petal flower-4"></div>
+        <div class="flower-petal flower-5"></div>
+        <div class="flower-petal flower-6"></div>
+        <div class="flower-petal flower-7"></div>
+        <div class="flower-petal flower-8"></div>
+      </div>
+    </div>
+  </div>
+  <div class="flower extra-flower extra-3">
+    <div class="flower-wrapper" style="transform: scale(0.65); transform-origin: bottom center;">
+      <div class="flower-line"></div>
+      <div class="flower-center">
+        <div class="flower-petal flower-1"></div>
+        <div class="flower-petal flower-2"></div>
+        <div class="flower-petal flower-3"></div>
+        <div class="flower-petal flower-4"></div>
+        <div class="flower-petal flower-5"></div>
+        <div class="flower-petal flower-6"></div>
+        <div class="flower-petal flower-7"></div>
+        <div class="flower-petal flower-8"></div>
+      </div>
+    </div>
+  </div>
+  <div class="flower extra-flower flower-sunflower extra-4">
+    <div class="flower-wrapper" style="transform: scale(0.65); transform-origin: bottom center;">
+      <div class="flower-line"></div>
+      <div class="flower-center">
+        <div class="flower-petal flower-1"></div>
+        <div class="flower-petal flower-2"></div>
+        <div class="flower-petal flower-3"></div>
+        <div class="flower-petal flower-4"></div>
+        <div class="flower-petal flower-5"></div>
+        <div class="flower-petal flower-6"></div>
+        <div class="flower-petal flower-7"></div>
+        <div class="flower-petal flower-8"></div>
+        <div class="flower-petal flower-9"></div>
+        <div class="flower-petal flower-10"></div>
+        <div class="flower-petal flower-11"></div>
+        <div class="flower-petal flower-12"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Daisies -->
+  <div class="flower extra-flower flower-daisy extra-5">
+    <div class="flower-wrapper" style="transform: scale(0.65); transform-origin: bottom center;">
+      <div class="flower-line"></div>
+      <div class="flower-center">
+        <div class="flower-petal flower-1"></div>
+        <div class="flower-petal flower-2"></div>
+        <div class="flower-petal flower-3"></div>
+        <div class="flower-petal flower-4"></div>
+        <div class="flower-petal flower-5"></div>
+        <div class="flower-petal flower-6"></div>
+        <div class="flower-petal flower-7"></div>
+        <div class="flower-petal flower-8"></div>
+        <div class="flower-petal flower-9"></div>
+        <div class="flower-petal flower-10"></div>
+        <div class="flower-petal flower-11"></div>
+        <div class="flower-petal flower-12"></div>
+      </div>
+    </div>
+  </div>
+  <div class="flower extra-flower flower-daisy extra-6">
+    <div class="flower-wrapper" style="transform: scale(0.8); transform-origin: bottom center;">
+      <div class="flower-line"></div>
+      <div class="flower-center">
+        <div class="flower-petal flower-1"></div>
+        <div class="flower-petal flower-2"></div>
+        <div class="flower-petal flower-3"></div>
+        <div class="flower-petal flower-4"></div>
+        <div class="flower-petal flower-5"></div>
+        <div class="flower-petal flower-6"></div>
+        <div class="flower-petal flower-7"></div>
+        <div class="flower-petal flower-8"></div>
+        <div class="flower-petal flower-9"></div>
+        <div class="flower-petal flower-10"></div>
+        <div class="flower-petal flower-11"></div>
+        <div class="flower-petal flower-12"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bud Flowers -->
+  <div class="flower extra-flower flower-bud extra-7">
+    <div class="flower-wrapper" style="transform: scale(0.7); transform-origin: bottom center;">
+      <div class="flower-line"></div>
+      <div class="flower-center">
+        <div class="flower-petal flower-1"></div>
+        <div class="flower-petal flower-2"></div>
+        <div class="flower-petal flower-3"></div>
+        <div class="flower-petal flower-4"></div>
+        <div class="flower-petal flower-5"></div>
+        <div class="flower-petal flower-6"></div>
+      </div>
+    </div>
+  </div>
+  <div class="flower extra-flower flower-bud extra-8">
+    <div class="flower-wrapper" style="transform: scale(0.9); transform-origin: bottom center;">
+      <div class="flower-line"></div>
+      <div class="flower-center">
+        <div class="flower-petal flower-1"></div>
+        <div class="flower-petal flower-2"></div>
+        <div class="flower-petal flower-3"></div>
+        <div class="flower-petal flower-4"></div>
+        <div class="flower-petal flower-5"></div>
+        <div class="flower-petal flower-6"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flower extra-flower flower-tulip extra-9">
+    <div class="flower-wrapper" style="transform: scale(0.6); transform-origin: bottom center;">
+      <div class="flower-line"></div>
+      <div class="flower-center">
+        <div class="flower-petal flower-1"></div>
+        <div class="flower-petal flower-2"></div>
+        <div class="flower-petal flower-3"></div>
+        <div class="flower-petal flower-4"></div>
+        <div class="flower-petal flower-5"></div>
+        <div class="flower-petal flower-6"></div>
+        <div class="flower-petal flower-7"></div>
+        <div class="flower-petal flower-8"></div>
+      </div>
+    </div>
+  </div>
+  <div class="flower extra-flower flower-daisy extra-10">
+    <div class="flower-wrapper" style="transform: scale(0.5); transform-origin: bottom center;">
+      <div class="flower-line"></div>
+      <div class="flower-center">
+        <div class="flower-petal flower-1"></div>
+        <div class="flower-petal flower-2"></div>
+        <div class="flower-petal flower-3"></div>
+        <div class="flower-petal flower-4"></div>
+        <div class="flower-petal flower-5"></div>
+        <div class="flower-petal flower-6"></div>
+        <div class="flower-petal flower-7"></div>
+        <div class="flower-petal flower-8"></div>
+        <div class="flower-petal flower-9"></div>
+        <div class="flower-petal flower-10"></div>
+        <div class="flower-petal flower-11"></div>
+        <div class="flower-petal flower-12"></div>
+      </div>
+    </div>
+  </div>
+  <div class="flower extra-flower flower-bud extra-11">
+    <div class="flower-wrapper" style="transform: scale(0.75); transform-origin: bottom center;">
+      <div class="flower-line"></div>
+      <div class="flower-center">
+        <div class="flower-petal flower-1"></div>
+        <div class="flower-petal flower-2"></div>
+        <div class="flower-petal flower-3"></div>
+        <div class="flower-petal flower-4"></div>
+        <div class="flower-petal flower-5"></div>
+        <div class="flower-petal flower-6"></div>
+      </div>
+    </div>
+  </div>
+  <div class="flower extra-flower flower-sunflower extra-12">
+    <div class="flower-wrapper" style="transform: scale(0.7); transform-origin: bottom center;">
+      <div class="flower-line"></div>
+      <div class="flower-center">
+        <div class="flower-petal flower-1"></div>
+        <div class="flower-petal flower-2"></div>
+        <div class="flower-petal flower-3"></div>
+        <div class="flower-petal flower-4"></div>
+        <div class="flower-petal flower-5"></div>
+        <div class="flower-petal flower-6"></div>
+        <div class="flower-petal flower-7"></div>
+        <div class="flower-petal flower-8"></div>
+        <div class="flower-petal flower-9"></div>
+        <div class="flower-petal flower-10"></div>
+        <div class="flower-petal flower-11"></div>
+        <div class="flower-petal flower-12"></div>
+      </div>
+    </div>
+  </div>
+  <div class="flower extra-flower flower-daisy extra-13">
+    <div class="flower-wrapper" style="transform: scale(0.65); transform-origin: bottom center;">
+      <div class="flower-line"></div>
+      <div class="flower-center">
+        <div class="flower-petal flower-1"></div>
+        <div class="flower-petal flower-2"></div>
+        <div class="flower-petal flower-3"></div>
+        <div class="flower-petal flower-4"></div>
+        <div class="flower-petal flower-5"></div>
+        <div class="flower-petal flower-6"></div>
+        <div class="flower-petal flower-7"></div>
+        <div class="flower-petal flower-8"></div>
+        <div class="flower-petal flower-9"></div>
+        <div class="flower-petal flower-10"></div>
+        <div class="flower-petal flower-11"></div>
+        <div class="flower-petal flower-12"></div>
+      </div>
+    </div>
+  </div>
+  <div class="flower extra-flower flower-bud extra-14">
+    <div class="flower-wrapper" style="transform: scale(0.85); transform-origin: bottom center;">
+      <div class="flower-line"></div>
+      <div class="flower-center">
+        <div class="flower-petal flower-1"></div>
+        <div class="flower-petal flower-2"></div>
+        <div class="flower-petal flower-3"></div>
+        <div class="flower-petal flower-4"></div>
+        <div class="flower-petal flower-5"></div>
+        <div class="flower-petal flower-6"></div>
+      </div>
+    </div>
+  </div>
+  <div class="flower extra-flower flower-tulip extra-15">
+    <div class="flower-wrapper" style="transform: scale(0.7); transform-origin: bottom center;">
+      <div class="flower-line"></div>
+      <div class="flower-center">
+        <div class="flower-petal flower-1"></div>
+        <div class="flower-petal flower-2"></div>
+        <div class="flower-petal flower-3"></div>
+        <div class="flower-petal flower-4"></div>
+        <div class="flower-petal flower-5"></div>
+        <div class="flower-petal flower-6"></div>
+        <div class="flower-petal flower-7"></div>
+        <div class="flower-petal flower-8"></div>
+      </div>
+    </div>
+  </div>
+  <div class="flower extra-flower flower-bud extra-16">
+    <div class="flower-wrapper" style="transform: scale(0.95); transform-origin: bottom center;">
+      <div class="flower-line"></div>
+      <div class="flower-center">
+        <div class="flower-petal flower-1"></div>
+        <div class="flower-petal flower-2"></div>
+        <div class="flower-petal flower-3"></div>
+        <div class="flower-petal flower-4"></div>
+        <div class="flower-petal flower-5"></div>
+        <div class="flower-petal flower-6"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="flash" aria-hidden="true"></div>
+  <div id="camera" aria-live="polite">
+    <main class="story-shell">
+      <section id="scene1" class="scene scene-active" aria-label="Magical egg scene">
+        <div class="scene-copy">
+          <h1 class="headline">Tap the Egg</h1>
+          <p class="description">Every touch brings the magic closer ✨</p>
+          <div class="tap-counter" aria-label="Egg crack progress"><span id="tapCount">0</span> / 7</div>
+        </div>
+
+        <div class="egg-stage">
+          <div class="egg-glow"></div>
+
+          <!-- Royal Golden Holder (Back) -->
+          <div class="egg-holder">
+            <div class="holder-cup-back"></div>
+            <div class="holder-stem"></div>
+            <div class="holder-base"></div>
+          </div>
+
+          <div class="egg-shell" id="eggShell" tabindex="0" role="button"
+            aria-label="Tap the magical egg to reveal the surprise">
+            <div class="egg-inner"></div>
+            <div class="egg-cracks">
+              <span class="crack crack1"></span>
+              <span class="crack crack2"></span>
+              <span class="crack crack3"></span>
+              <span class="crack crack4"></span>
+              <span class="crack crack5"></span>
+              <span class="crack crack6"></span>
+              <span class="crack crack7"></span>
+            </div>
+            <div class="egg-pulse"></div>
+          </div>
+
+          <!-- Royal Golden Holder (Front cup overlap) -->
+          <div class="egg-holder-front"></div>
+        </div>
+      </section>
+
+      <section id="scene2" class="scene hidden" aria-label="Luxury cake scene">
+        <div class="cake-stage">
+          <div class="cake-card">
+            <h1>Tap the Candles</h1>
+            <div id="cakeContainer"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="scene4" class="scene hidden" aria-label="Photo slideshow scene">
+        <div class="slideshow-title">
+          <h2>✨ Happy Birthday, Katna✨</h2>
+          <p>Wishing you endless happiness, success, love, and unforgettable memories.</p>
+        </div>
+        <div class="slideshow-card">
+          <div class="slideshow-image-wrap">
+            <img id="slideImage" src="assets/images/photo1.jpeg" alt="Birthday memory gallery" />
+          </div>
+        </div>
+      </section>
+
+      <div id="finalMessage" class="final-message hidden" aria-hidden="true">
+        <span class="word">Happy</span>
+        <span class="word">Birthday,</span>
+        <span class="word">Kaushal</span>
+        <span class="word accent">❤️</span>
+
+      </div>
+    </main>
+  </div>
+
+  <audio id="soothingMusic" preload="auto" loop aria-hidden="true">
+    <source src="assets/music/soothing.mp3" type="audio/mpeg" />
+  </audio>
+  <audio id="bgMusic" preload="auto" loop aria-hidden="true">
+    <source src="assets/music/happy-birthday.mp3" type="audio/mpeg" />
+  </audio>
+  <audio id="crackSound" preload="auto" aria-hidden="true">
+    <source src="assets/sounds/crack.mp3" type="audio/mpeg" />
+  </audio>
+  <audio id="explodeSound" preload="auto" aria-hidden="true">
+    <source src="assets/sounds/explosion.mp3" type="audio/mpeg" />
+  </audio>
+  <audio id="candleSound" preload="auto" aria-hidden="true">
+    <source src="assets/sounds/candle.mp3" type="audio/mpeg" />
+  </audio>
+  <audio id="sparkleSound" preload="auto" aria-hidden="true">
+    <source src="assets/sounds/sparkle.mp3" type="audio/mpeg" />
+  </audio>
+  <div id="butterfly-container">
+    <div id="butterfly-world"></div>
+  </div>
+
+
+  <script src="butterfly.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>

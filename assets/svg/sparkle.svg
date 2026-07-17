@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160">
+  <defs>
+    <linearGradient id="sparkleGrad" x1="0" x2="1">
+      <stop offset="0%" stop-color="#fff0fb" />
+      <stop offset="50%" stop-color="#ff8be0" />
+      <stop offset="100%" stop-color="#72d8ff" />
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#softGlow)">
+    <path d="M80 18 L90 58 L130 68 L90 78 L80 118 L70 78 L30 68 L70 58 Z" fill="url(#sparkleGrad)" opacity="0.92"/>
+    <circle cx="80" cy="68" r="16" fill="#fff" opacity="0.9"/>
+  </g>
+</svg>
